@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ramp UI</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+  margin:0;
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  color:white;
+  background:#152a27;
+  overflow-x:hidden;
+}
+
+/* ===== DOUBLE COLOR BACKGROUND ===== */
+.bg-blur{
+  position:fixed;
+  width:400px;
+  height:400px;
+  background:linear-gradient(135deg,#e1e812,#00ffd5);
+  filter:blur(120px);
+  opacity:0.35;
+  z-index:-1;
+}
+.bg1{top:-100px;left:-100px;}
+.bg2{bottom:-120px;right:-120px;}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:#163a34;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:bold;
+}
+
+.menu{
+  display:flex;
+  gap:25px;
+}
+
+.menu-item{
+  position:relative;
+  cursor:pointer;
+}
+
+/* popup */
+.dropdown{
+  position:absolute;
+  top:35px;
+  left:0;
+  background:#1e4d46;
+  padding:12px;
+  border-radius:8px;
+  display:none;
+  min-width:150px;
+}
+
+.dropdown div{
+  padding:6px 0;
+  font-size:14px;
+  color:#ddd;
+}
+
+.dropdown div:hover{
+  color:#e1e812;
+}
+
+.menu-item:hover .dropdown{
+  display:block;
+}
+
+.right a{
+  margin-left:15px;
+  padding:8px 16px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.signin{
+  background:white;
+  color:black;
+}
+
+.Seeademo{
+  background:#e1e812;
+  color:black;
+}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  margin-top:70px;
+}
+
+.hero h1{
+  font-size:60px;
+}
+
+.hero p{
+  color:#ccc;
+}
+
+/* ===== EMAIL ===== */
+.get-box{
+  display:flex;
+  justify-content:center;
+  margin:30px 0;
+}
+
+.get-box input{
+  padding:14px;
+  width:300px;
+  border:none;
+  outline:none;
+  border-radius:8px 0 0 8px;
+}
+
+.get-box button{
+  padding:14px 25px;
+  border:none;
+  background:#e1e812;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:0 8px 8px 0;
+}
+
+/* ===== IMAGES ===== */
+.image-grid{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin:60px 20px;
+  flex-wrap:wrap;
+}
+
+.image-box{
+  position:relative;
+}
+
+.image-box img{
+  max-width:350px;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.4);
+  transition:transform 0.3s;
+}
+
+.image-box img:hover{
+  transform:translateY(-8px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .menu{display:none;}
+  .hero h1{font-size:40px;}
+  .image-grid{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND BLUR -->
+<div class="bg-blur bg1"></div>
+<div class="bg-blur bg2"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">ramp</div>
+
+  <div class="menu">
+    <div class="menu-item">Products
+      <div class="dropdown">
+        <div>Cards</div>
+        <div>Payments</div>
+        <div>Expenses</div>
+      </div>
+    </div>
+
+    <div class="menu-item">Solutions
+      <div class="dropdown">
+        <div>Startups</div>
+        <div>Enterprises</div>
+      </div>
+    </div>
+
+    <div class="menu-item">Customers
+      <div class="dropdown">
+        <div>Stories</div>
+        <div>Reviews</div>
+      </div>
+    </div>
+
+    <div class="menu-item">Resources
+      <div class="dropdown">
+        <div>Blog</div>
+        <div>Guides</div>
+      </div>
+    </div>
+
+    <div class="menu-item">Pricing</div>
+  </div>
+
+  <div class="right">
+    <a href="#" class="signin">Sign In</a>
+    <a href="#" class="Seeademo">See a Demo</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Spending made smarter</h1>
+  <p>Easy-to-use cards, approval flows, vendor payments</p>
+  <p>Average savings of 5%</p>
+</div>
+
+<!-- EMAIL -->
+<div class="get-box">
+  <input placeholder="What's your work email?">
+  <button>Get started</button>
+</div>
+
+<!-- IMAGES -->
+<div class="image-grid">
+  <div class="image-box"><img src="photo.png"></div>
+  <div class="image-box"><img src="image.jpg"></div>
+  <div class="image-box"><img src="visa.jpg"></div>
+</div>
+
+</body>
+</html>
